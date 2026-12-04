@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Google Classroom integration, created from the Gladys JavaScript template.
+- First version of the Google Classroom integration, created from the Gladys JavaScript template: read the open assignments of a student through the Google Classroom API (OAuth refresh token), with a device of three counters (open, due soon, overdue).
+- Scene triggers `new_assignment` and `assignment_due_soon`, scene action `refresh_assignments`, dashboard widget `assignments`, and a "Test the connection" button.
+- English, French, German and Spanish manifest texts, documentation and cover.
+
+### Changed
+
+- The integration is cloud only (`transports: ["cloud"]`).
+- Integration SDK checked: `@gladysassistant/integration-sdk` 0.16.1 is already the latest version.
+
+### Removed
+
+- The template demo devices, the Open-Meteo weather example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-google-classroom/commits/main
