@@ -10,6 +10,10 @@
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const API_URL = 'https://classroom.googleapis.com/v1';
 
+// `fetch` alone waits up to 5 minutes for a silent server: every request gives
+// up after this deadline instead.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 // Submission states meaning "the student has handed it in".
 const DONE_STATES = new Set(['TURNED_IN', 'RETURNED']);
 
@@ -37,6 +41,7 @@ async function getAccessToken(config, fetchImpl) {
       refresh_token: config.refresh_token,
       grant_type: 'refresh_token',
     }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
   if (!response.ok) {
     throw new Error(`Google refused the credentials (HTTP ${response.status})`);
@@ -60,6 +65,7 @@ async function listAll(path, params, field, token, fetchImpl) {
     if (pageToken) query.set('pageToken', pageToken);
     const response = await fetchImpl(`${API_URL}${path}?${query}`, {
       headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new Error(`Google Classroom API error (HTTP ${response.status})`);

@@ -14,8 +14,10 @@ const json = (body, status = 200) => ({ ok: status < 400, status, json: async ()
 
 export function fakeGoogle({ failToken = false, extraWork = [] } = {}) {
   const calls = [];
-  const fetchImpl = async (url) => {
+  const signals = [];
+  const fetchImpl = async (url, options = {}) => {
     calls.push(String(url));
+    signals.push(options.signal);
     if (String(url).startsWith('https://oauth2.googleapis.com/token')) {
       return failToken ? json({}, 400) : json({ access_token: 'tok', expires_in: 3600 });
     }
@@ -55,5 +57,5 @@ export function fakeGoogle({ failToken = false, extraWork = [] } = {}) {
     }
     return json({}, 404);
   };
-  return { fetchImpl, calls };
+  return { fetchImpl, calls, signals };
 }

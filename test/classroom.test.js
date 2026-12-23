@@ -62,3 +62,11 @@ test('summarize counts open, due soon and overdue; sortByDue puts no deadline la
     ['Essay', 'Maths', 'Project', 'Reading'],
   );
 });
+
+test('every Google request carries a deadline', async () => {
+  resetTokenCache();
+  const { fetchImpl, signals } = fakeGoogle();
+  await fetchAssignments(config, fetchImpl);
+  assert.ok(signals.length >= 2);
+  for (const signal of signals) assert.ok(signal instanceof AbortSignal);
+});
